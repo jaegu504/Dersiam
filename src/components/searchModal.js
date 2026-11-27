@@ -5,7 +5,7 @@
  */
 
 import { searchAllBooks } from '../services/search.js';
-import { booksMetadata, getBookQuestions } from '../data/books.js';
+import { booksMetadata, getBookQuestions, areAllBooksLoaded, loadAllBooks } from '../data/books.js';
 import { dictionary } from '../data/dictionary.js';
 import { getIconSvg } from './icons.js';
 import { playPureSfx } from '../services/audio.js';
@@ -143,6 +143,16 @@ export function openSearchModal(store) {
 
     hintEl.classList.add('hidden');
     resultsList.classList.remove('hidden');
+
+    // Book data loads lazily; fetch every book once, then rerun this search if the query is unchanged
+    if (!areAllBooksLoaded()) {
+      resultsList.innerHTML = `<div class="search-no-results neu-card p-6 text-center text-secondary text-sm" role="status">${dict.bookLoading}</div>`;
+      loadAllBooks().then(
+        () => { if (inputEl.value.trim() === query) handleSearch(); },
+        () => { if (inputEl.value.trim() === query) resultsList.innerHTML = `<div class="search-no-results neu-card p-6 text-center text-secondary text-sm" role="alert">${dict.bookLoadError}</div>`; }
+      );
+      return;
+    }
 
     const results = searchAllBooks(query, 50);
 

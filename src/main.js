@@ -14,6 +14,7 @@ import { loadSettings, saveSettings } from './state/storage.js';
 import { setAudioMute } from './services/audio.js';
 import { dictionary } from './data/dictionary.js';
 import { loadFathul, isFathulLoaded } from './data/fathul/load.js';
+import { loadBook, isBookLoaded } from './data/books.js';
 
 const SETTING_KEYS = ['isDarkMode', 'isAudioMuted', 'activeAlgorithm', 'activeLang', 'fontSize', 'activeSource'];
 
@@ -85,20 +86,23 @@ export function initApp(appRoot = document.getElementById('app'), appStore = sto
 
     // Fathul Mu'in questions load lazily; resume and back-button can land here first
     const { activeBook, activeLang } = appStore.getState();
-    if (activeBook === 'fathul' && ['study', 'exam', 'reader'].includes(currentView) && !isFathulLoaded()) {
+    // Other books load their question sets on first open the same way
+    const isFathul = activeBook === 'fathul';
+    const needsData = ['study', 'exam', 'reader'].includes(currentView) && (isFathul ? !isFathulLoaded() : !isBookLoaded(activeBook));
+    if (needsData) {
       const dict = dictionary[activeLang] || dictionary.tr;
       viewMount.innerHTML = `
         <div class="neu-card flex flex-col gap-4 items-center justify-center p-8 text-center my-8" role="status">
-          <p class="text-secondary">${dict.fathulLoading}</p>
+          <p class="text-secondary">${isFathul ? dict.fathulLoading : dict.bookLoading}</p>
         </div>
       `;
-      loadFathul().then(
+      (isFathul ? loadFathul() : loadBook(activeBook)).then(
         () => { if (seq === mountSeq) mountView(currentView); },
         () => {
           if (seq !== mountSeq) return;
           viewMount.innerHTML = `
             <div class="neu-card flex flex-col gap-4 items-center justify-center p-8 text-center my-8" role="alert">
-              <p class="text-secondary">${dict.fathulLoadError}</p>
+              <p class="text-secondary">${isFathul ? dict.fathulLoadError : dict.bookLoadError}</p>
               <button id="btn-back-home" class="neu-button neu-button-primary mt-2">${dict.homeBtn}</button>
             </div>
           `;

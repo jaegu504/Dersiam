@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { dictionary } from '../src/data/dictionary.js';
-import { booksMetadata, booksData, bookSources, getBookQuestions } from '../src/data/books.js';
+import { booksMetadata, booksData, bookSources, getBookQuestions, isBookLoaded, loadBook } from '../src/data/books.js';
 
 describe('Data Schema and Bilingual Dictionary', () => {
   it('contains matching translation keys for TR and ID with no missing values', () => {
@@ -101,6 +101,22 @@ describe('Data Schema and Bilingual Dictionary', () => {
         });
       });
     });
+  });
+});
+
+describe('Lazy book loading', () => {
+  it('keeps the home card counts equal to the loaded question sets', () => {
+    for (const key of Object.keys(booksData).filter((k) => k !== 'fathul')) {
+      expect(booksMetadata[key].totalQuestions, key).toBe(booksData[key].length);
+    }
+  });
+
+  it('fills booksData and every source once a book is loaded', async () => {
+    await loadBook('avamil');
+    expect(isBookLoaded('avamil')).toBe(true);
+    expect(bookSources.avamil[0].data).toBe(booksData.avamil);
+    expect(bookSources.avamil[1].data.length).toBeGreaterThan(0);
+    expect(isBookLoaded('fathul')).toBe(true); // fathul has its own loader
   });
 });
 
