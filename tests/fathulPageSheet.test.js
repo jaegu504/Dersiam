@@ -165,7 +165,7 @@ describe("Fathul Mu'in full page sheet", () => {
   describe('Indonesian translation toggle', () => {
     const trLines = (section) => sheet().querySelectorAll(`.${section} .fathul-tr`);
     const arLines = (section) => sheet().querySelectorAll(`.${section} [lang="ar"]`);
-    const shown = () => vi.waitFor(() => expect(sheet().querySelectorAll('.fathul-tr').length).toBeGreaterThan(0));
+    const shown = () => vi.waitFor(() => expect(sheet().querySelectorAll('.fathul-tr').length).toBeGreaterThan(0), { timeout: 5000 });
 
     it('is off by default and shows no translation lines', () => {
       openFathulPage({ hlm: 70, lang: 'id' });

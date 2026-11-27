@@ -7,6 +7,8 @@
  * 4. menar  - Manar al-Anwar (Ushul Fiqh)
  * 5. akaid  - Matn al-'Aqa'id (Akidah & Kalam)
  * 6. maksud - Kitab al-Maqsud (Sarf & I'lal)
+ * 7. fathul - Fathul Mu'in (Fikih Syafi'i)
+ * 8. avamil - Kitab al-'Awamil (Nahwu)
  *
  * Zero emojis - 100% Bilingual
  */
@@ -18,6 +20,8 @@ import { menarData } from './menar.js';
 import { akaidData } from './akaid.js';
 import { maksudData } from './maksud.js';
 import { quduriMufassalData } from './quduriMufassal.js';
+import { avamilData } from './avamil.js';
+import { avamilMufassalData } from './avamilMufassal.js';
 import { fathulMeta } from './fathul/meta.js';
 
 export const booksMetadata = {
@@ -125,6 +129,21 @@ export const booksMetadata = {
     authorTr: "Zeynüddîn el-Melîbârî",
     authorId: "Zainuddin al-Malibari",
     themeColor: "#2F7A40"
+  },
+  avamil: {
+    id: "avamil",
+    titleTr: "Kitâbü'l-Avâmil",
+    titleId: "Kitab Al-'Awamil",
+    titleAr: "كتاب العوامل",
+    categoryTr: "Nahiv",
+    categoryId: "Nahwu",
+    descTr: "İmâm Birgivî'nin altmış âmili; âmil, ma'mûl ve i'râb bablarıyla nahvin temel metni.",
+    descId: "Enam puluh amil karya Imam Birgivi: kitab dasar nahwu tentang amil, ma'mul, dan i'rab.",
+    totalChapters: 6,
+    totalQuestions: avamilData.length,
+    authorTr: "İmâm Birgivî",
+    authorId: "Imam Birgivi",
+    themeColor: "#BE185D"
   }
 };
 
@@ -136,6 +155,10 @@ export const bookSources = {
   quduri: [
     { id: 'muhtasar', titleTr: 'Kısa', titleId: 'Ringkas', data: quduriData },
     { id: 'mufassal', titleTr: 'Geniş Açıklamalı', titleId: 'Lengkap', data: quduriMufassalData }
+  ],
+  avamil: [
+    { id: 'muhtasar', titleTr: 'Kısa', titleId: 'Ringkas', data: avamilData },
+    { id: 'mufassal', titleTr: 'Geniş Açıklamalı', titleId: 'Lengkap', data: avamilMufassalData }
   ]
 };
 
@@ -156,5 +179,6 @@ export const booksData = {
   kafiye: kafiyeData,
   menar: menarData,
   akaid: akaidData,
-  maksud: maksudData
+  maksud: maksudData,
+  avamil: avamilData
 };

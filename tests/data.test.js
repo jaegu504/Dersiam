@@ -14,7 +14,7 @@ describe('Data Schema and Bilingual Dictionary', () => {
   });
 
   it('contains valid data items for all 6 books with required bilingual fields', () => {
-    const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud'];
+    const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'avamil'];
     expect(Object.keys(booksData).sort()).toEqual(bookKeys.sort());
 
     bookKeys.forEach(k => {
@@ -34,7 +34,7 @@ describe('Data Schema and Bilingual Dictionary', () => {
   });
 
   it('contains valid booksMetadata for all 6 books', () => {
-    const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud'];
+    const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'avamil'];
     bookKeys.forEach(k => {
       const meta = booksMetadata[k];
       expect(meta).toBeDefined();
@@ -101,5 +101,31 @@ describe('Data Schema and Bilingual Dictionary', () => {
         });
       });
     });
+  });
+});
+
+describe('Avamil data', () => {
+  const chapters = ['mukaddime', 'amil-semai', 'amil-kiyasi', 'amil-manevi', 'mamul', 'irab'];
+
+  it('has a short and a detailed source with valid items in known chapters', () => {
+    expect(bookSources.avamil.map((s) => s.id)).toEqual(['muhtasar', 'mufassal']);
+    bookSources.avamil.forEach(({ data }) => {
+      expect(data.length).toBeGreaterThan(50);
+      expect(new Set(data.map((q) => q.id)).size).toBe(data.length);
+      data.forEach((q) => {
+        expect(q.bookKey).toBe('avamil');
+        expect(chapters).toContain(q.chapterId);
+        expect(q.answer_tr).toContain(q.clozeKeyWord_tr);
+        expect(q.answer_id).toContain(q.clozeKeyWord_id);
+        expect(q.answer_tr.split('<div').length).toBe(q.answer_tr.split('</div>').length);
+        expect(q.answer_id.split('<div').length).toBe(q.answer_id.split('</div>').length);
+      });
+    });
+    expect(getBookQuestions('avamil', 'mufassal')).toBe(bookSources.avamil[1].data);
+  });
+
+  it('covers every chapter in the short source', () => {
+    const used = new Set(bookSources.avamil[0].data.map((q) => q.chapterId));
+    chapters.forEach((c) => expect(used.has(c)).toBe(true));
   });
 });

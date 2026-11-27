@@ -119,7 +119,7 @@ describe('Task 13: 100% Comprehensive Bilingual UI Audit & E2E Verification', ()
     });
 
     it('guarantees all 6 classical books metadata have complete bilingual attributes', () => {
-      const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud'];
+      const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'avamil'];
       bookKeys.forEach((key) => {
         const meta = booksMetadata[key];
         expect(meta).toBeTruthy();
@@ -145,7 +145,7 @@ describe('Task 13: 100% Comprehensive Bilingual UI Audit & E2E Verification', ()
     });
 
     it('guarantees all questions in all 6 books have complete bilingual fields', () => {
-      const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud'];
+      const bookKeys = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'avamil'];
       bookKeys.forEach((key) => {
         const questions = booksData[key];
         expect(questions.length).toBeGreaterThan(0);
@@ -176,15 +176,15 @@ describe('Task 13: 100% Comprehensive Bilingual UI Audit & E2E Verification', ()
       const heroSubtitle = container.querySelector('.hero-subtitle');
       const heroBadge = container.querySelector('.hero-badge');
 
-      expect(heroTitle.textContent.trim()).toBe('Tujuh Kitab Klasik Utama');
+      expect(heroTitle.textContent.trim()).toBe('Delapan Kitab Klasik Utama');
       expect(heroSubtitle.textContent.trim()).toBe(
         "Selamat datang di portal hafalan, muthala'ah, dan ujian madrasah. Silakan pilih bidang ilmu dan kitab yang ingin dipelajari."
       );
-      expect(heroBadge.textContent.trim()).toBe("Sistem Muthala'ah dan Ujian 7 Kitab Utama");
+      expect(heroBadge.textContent.trim()).toBe("Sistem Muthala'ah dan Ujian 8 Kitab Utama");
 
       // Grid with 7 books
       const cards = container.querySelectorAll('.book-card');
-      expect(cards.length).toBe(7);
+      expect(cards.length).toBe(8);
 
       const expectedBooks = [
         { key: 'quduri', title: 'Mukhtashar al-Quduri', cat: 'Fikih', author: 'Abul Hasan al-Quduri' },
@@ -193,7 +193,8 @@ describe('Task 13: 100% Comprehensive Bilingual UI Audit & E2E Verification', ()
         { key: 'menar', title: 'Manar al-Anwar', cat: 'Ushul Fiqh', author: 'Hafizhud Din an-Nasafi' },
         { key: 'akaid', title: "Matn al-'Aqa'id", cat: 'Akidah & Kalam', author: 'Najmuddin Umar an-Nasafi' },
         { key: 'maksud', title: 'Kitab Al-Maqshud', cat: 'Sharaf', author: "Al-Imam Al-A'zham Abu Hanifah" },
-        { key: 'fathul', title: "Fathul Mu'in", cat: "Fikih Syafi'i", author: 'Zainuddin al-Malibari' }
+        { key: 'fathul', title: "Fathul Mu'in", cat: "Fikih Syafi'i", author: 'Zainuddin al-Malibari' },
+        { key: 'avamil', title: "Kitab Al-'Awamil", cat: 'Nahwu', author: 'Imam Birgivi' }
       ];
 
       expectedBooks.forEach(({ key, title, cat, author }) => {
