@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { pickExamQuestions, scoreExam, EXAM_SIZE, MARKS } from '../src/components/gradedExam.js';
+import { pickExamQuestions, pickReplacement, scoreExam, EXAM_SIZE, MARKS } from '../src/components/gradedExam.js';
 import { renderExamView } from '../src/components/examView.js';
 import { createStore, DEFAULT_STATE } from '../src/state/store.js';
 import { booksData } from '../src/data/books.js';
@@ -29,6 +29,17 @@ describe('Graded exam (Puanlı İmtihan)', () => {
       let rnd = 0.999;
       const picked = pickExamQuestions(pool, 'all', EXAM_SIZE, () => (rnd = (rnd * 7.3) % 1));
       expect(picked.map((q) => q.id)).not.toEqual(pool.slice(0, EXAM_SIZE).map((q) => q.id));
+    });
+  });
+
+  describe('pickReplacement', () => {
+    const pool = [{ id: 'a1', chapterId: 'a' }, { id: 'a2', chapterId: 'a' }, { id: 'b1', chapterId: 'b' }];
+    it('returns an unused question from the scope', () => {
+      expect(pickReplacement(pool, 'a', new Set(['a1']))).toEqual(pool[1]);
+      expect(pickReplacement(pool, 'all', new Set(['a1', 'a2']))).toEqual(pool[2]);
+    });
+    it('returns null when the scope is used up', () => {
+      expect(pickReplacement(pool, 'a', new Set(['a1', 'a2']))).toBeNull();
     });
   });
 
@@ -96,6 +107,25 @@ describe('Graded exam (Puanlı İmtihan)', () => {
 
       graded.querySelector('#btn-graded-again').click();
       expect(graded.querySelector('#graded-counter').textContent).toContain('1 / 10');
+    });
+
+    it('skip swaps the current question for an unused one in the same scope, without points', () => {
+      unmount = renderExamView(container, store);
+      container.querySelector('#btn-tab-graded').click();
+      const graded = container.querySelector('#graded-section');
+      const scope = graded.querySelector('#graded-scope');
+      scope.value = 'munakahat';
+      scope.dispatchEvent(new Event('change'));
+      graded.querySelector('#btn-graded-start').click();
+
+      const munakahatIds = new Set(booksData.quduri.filter((q) => q.chapterId === 'munakahat').map((q) => q.id));
+      const before = graded.querySelector('#graded-question').dataset.id;
+      graded.querySelector('#btn-graded-skip').click();
+      const after = graded.querySelector('#graded-question').dataset.id;
+      expect(after).not.toBe(before);
+      expect(munakahatIds.has(after)).toBe(true);
+      expect(graded.querySelector('#graded-counter').textContent).toContain('1 / 10');
+      expect(graded.querySelector('.graded-score-live b').textContent).toBe('0');
     });
 
     it('stops the oral timer while the graded tab is open', () => {

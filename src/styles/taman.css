@@ -974,6 +974,18 @@ body {
   color: var(--sun-ink);
 }
 
+.graded-skip {
+  width: 100%;
+  min-height: 44px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.graded-skip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .graded-mark.is-wrong {
   color: var(--danger-color);
   border-color: var(--danger-surface);

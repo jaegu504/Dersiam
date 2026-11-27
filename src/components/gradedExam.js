@@ -31,6 +31,19 @@ export function pickExamQuestions(questions, chapterId, count = EXAM_SIZE, rando
 }
 
 /**
+ * Picks a random question from the same scope that has not been used in this exam yet.
+ * @param {object[]} questions
+ * @param {string} chapterId - 'all' or a chapterId
+ * @param {Set<string>} usedIds - ids already shown or skipped
+ * @param {() => number} [random]
+ * @returns {object|null} null when the scope has no unused question left
+ */
+export function pickReplacement(questions, chapterId, usedIds, random = Math.random) {
+  const pool = questions.filter((q) => (!chapterId || chapterId === 'all' || q.chapterId === chapterId) && !usedIds.has(q.id));
+  return pool.length ? pool[Math.floor(random() * pool.length)] : null;
+}
+
+/**
  * Sums the points of graded questions; ungraded ones count as nothing.
  * @param {Array<number|null|undefined>} marks
  * @returns {number}
@@ -53,6 +66,7 @@ export function mountGradedExam(section, { store, getQuestions, getBook }) {
   let scope = 'all';
   let student = '';
   let picked = [];
+  let usedIds = new Set();
   let marks = [];
   let index = 0;
   let revealed = false;
@@ -117,6 +131,7 @@ export function mountGradedExam(section, { store, getQuestions, getBook }) {
 
   function start() {
     picked = pickExamQuestions(getQuestions(), scope);
+    usedIds = new Set(picked.map((q) => q.id));
     marks = new Array(picked.length).fill(null);
     index = 0;
     revealed = false;
@@ -129,6 +144,7 @@ export function mountGradedExam(section, { store, getQuestions, getBook }) {
     const d = dict();
     const item = picked[index];
     const tr = isTr();
+    const canSkip = !!pickReplacement(getQuestions(), scope, usedIds, () => 0);
     const dots = picked.map((_, i) => {
       const m = marks[i];
       const cls = m === MARKS.correct ? 'is-correct' : m === MARKS.half ? 'is-half' : m === MARKS.wrong ? 'is-wrong' : i === index ? 'is-current' : '';
@@ -152,6 +168,9 @@ export function mountGradedExam(section, { store, getQuestions, getBook }) {
           <button type="button" class="neu-button graded-mark is-half" data-mark="half">${escapeHtml(d.gradedHalf)}<small>+${MARKS.half}</small></button>
           <button type="button" class="neu-button graded-mark is-correct" data-mark="correct">${escapeHtml(d.gradedCorrect)}<small>+${MARKS.correct}</small></button>
         </div>
+        <button id="btn-graded-skip" type="button" class="neu-button graded-skip"${canSkip ? '' : ' disabled'}>
+          ${getIconSvg('refresh', 16)}<span>${escapeHtml(canSkip ? d.gradedSkip : d.gradedSkipNone)}</span>
+        </button>
       </div>`;
 
     section.querySelector('#btn-graded-reveal').addEventListener('click', () => {
@@ -161,6 +180,19 @@ export function mountGradedExam(section, { store, getQuestions, getBook }) {
       if (revealed) revealDown(section.querySelector('#graded-answer'));
     });
     section.querySelectorAll('.graded-mark').forEach((btn) => btn.addEventListener('click', () => grade(btn.dataset.mark)));
+    section.querySelector('#btn-graded-skip').addEventListener('click', skip);
+  }
+
+  // Swap the current question for an unused one from the same scope; no points change.
+  function skip() {
+    const next = pickReplacement(getQuestions(), scope, usedIds);
+    if (!next) return;
+    usedIds.add(next.id);
+    picked[index] = next;
+    revealed = false;
+    playPureSfx('flip');
+    renderQuestion();
+    slideSwap(section.querySelector('.graded-card'), 1);
   }
 
   function grade(mark) {
