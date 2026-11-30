@@ -29,36 +29,43 @@ Terjemahan Indonesia ditambahkan untuk semua soal.
 - **Amil Q48, Q68**: "اسم مضاعف" diganti "اسم مضاف".
 - **Amil Q54**: nomor daftar 2 dan 3 tertukar. Urutannya sekarang: 2 افعال قلوب, 3 ملحق.
 - **Amil Q63**: definisi Arab "مَا لاَيَدُلُّ ... الْقُرْبِ" bertentangan dengan terjemahan Turkinya (دلالت ايدن). Sekarang: "مَا يَدُلُّ".
+- **Amil Q23, Ma'mul Q33**: خاشا menjadi حاشا. **Amil Q30**: خِذَاءَ menjadi حِذَاءَ. **Amil Q52**: زم menjadi ذم.
+- **Amil Q34**: judul "حذف ايصل" dibaca "حذف ايصال".
+- **Ma'mul (mubtada')**: "باشه كجمه سدر" dibaca "باشه گچمه سيدر" (didahulukan).
+- **Ma'mul Q53**: satu baris tambahan yang tidak ada di file asli dihapus.
 - **Ma'mul Q48** (tabel dhamir):
   - "صَرَا صَرُوا" diganti "نَصَرَا، نَصَرُوا";
   - baris muannats: "أَنْتِ", "لَكِ";
   - "إِيَّاهُمَا", "إِيَّايَ".
 
+## Pemeriksaan kedua
+
+Setelah konversi, 162 soal dibandingkan sekali lagi satu per satu dengan file asli. Pemeriksaan ini membetulkan:
+
+- sekitar 50 terjemahan Indonesia yang meleset, misalnya:
+  - "عددلنمك" diterjemahkan "dihitung", padahal artinya berbilang;
+  - "ويه" (veya, atau) diterjemahkan "dan";
+  - tamyiz bilangan "11 sampai 19", padahal sumbernya 11 sampai 99;
+  - "كحل مسئله سنك طيشينده" diterjemahkan "dalam masalah kuhl", padahal artinya di luar masalah kuhl;
+- ejaan asli hoca yang sempat diganti, dan kini dikembalikan: ويا (sempat menjadi ياخود), اولوجى, ايلك, اونجه, dan كيمه.
+
 ## Mohon dicek hoca (belum pasti)
 
 **Amil**
-- Q15: "وزنلشتغى ايجون" dibiarkan seperti aslinya.
-- Q21: "كيمه: (تعليل)" dibaca "كى: (تعليل)".
-- Q21: "تحصص" diganti "تخصيص".
-- Q25: "(اكل)" setelah زيد فى الدار dibiarkan tanpa penjelasan.
-- Q28: "نه ره لردن" dibaca "نه يرلردن".
-- Q40: "عددلنيجينك" dibiarkan seperti aslinya.
-- Q47: "قائدء كليه" dibaca "قاعده كليه", dan "خدودسز" dibaca "حدودسز".
-- Q76: "بين" diterjemahkan 1000.
-- Q77: istilah "isim nisbat" dan "isim musta'ar" adalah padanan Indonesia dari penerjemah.
+- Q15: "وزنلشتغى ايجون" dibaca "karena sama wazannya (harakat dan sukun)".
+- Q21: huruf jar "كيمه" dibiarkan seperti aslinya. Mungkin maksudnya كَيْ atau كَيْمَهْ.
+- Q34: "ايكى اولكيلريك غيرسكده" dibaca "selain dua tempat pertama".
+- Q67 (syarat masdar): "حاله ياقين اولمايه جق" diterjemahkan apa adanya. Maksud syarat ini belum jelas.
+- Q75: "تام قابالى اولور" diterjemahkan "menjadi tam (sempurna, sehingga tidak dapat di-idhafah-kan lagi)".
+- Salah ketik matan yang dibiarkan: "يَذْكُرَ" (Q47), "مُبْتَدَاءِ" (Q55), "وَسْطٍ" (Q30).
 
 **Ma'mul**
-- Q8: "اولوجى" dibaca "اولان".
-- Q21: "كجمه" dibaca "كلمه".
-- Q33: "خاشا" dibiarkan (mungkin maksudnya حاشا).
-- Q38: "شرط فاسز" dibiarkan, kata yang dimaksud belum diketahui.
+- Q38: "شرط فاسز" dibaca "فاءسز" (tanpa fa'), sehingga terjemahannya "jawab mudhari' tanpa fa'". Mungkin maksud hoca جزا, bukan شرط.
+- Isim maushul jamak muannats "اَلَّتِينَ" ditulis "اللَّاتِي".
 - Q51: "ماء استفحاميدن" dibaca "ما استفهامدن".
-- Q54: contoh "جائنى" ditulis "جَاءَنِي".
 
 **I'rab**
-- Q5: "اسماء سته معتله" (mungkin salah ketik).
-- Q11 butir 7: "حرف و سَسْ معناسنى" dibiarkan seperti aslinya.
-- Q25: "ويه الفِ نُدْبَه" dibiarkan seperti aslinya.
+- "حركه مخصه / حروف مخصه" dipahami sebagai محضة (murni). Ejaan hoca tetap dipakai.
 - Nomor 8 tidak ada di file asli, sementara nomor 9 muncul dua kali. Keduanya tetap dimuat sebagai soal terpisah.
 
 Harakat ayat dan matan disalin dari file Word apa adanya. Yang diubah hanya salah ketik yang jelas, misalnya يَضْرْبُ menjadi يَضْرِبُ dan لَكَارِهوُنَ menjadi لَكَارِهُونَ.
