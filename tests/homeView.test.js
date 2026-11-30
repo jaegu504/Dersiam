@@ -16,7 +16,7 @@ describe("Home view with Fathul Mu'in", () => {
 
   it('adds the Fathul Mu\'in card last, using the same card template as the other books', () => {
     const cards = [...container.querySelectorAll('.book-card')];
-    expect(cards.map((c) => c.dataset.bookId)).toEqual(['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'fathul', 'avamil']);
+    expect(cards.map((c) => c.dataset.bookId)).toEqual(['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'fathul', 'avamil', 'izhar']);
     const fathul = cards[6];
     const maksud = cards[5]; // single-source book; Quduri adds a "2 sources" badge
     expect(fathul.className).toBe(maksud.className);

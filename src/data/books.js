@@ -9,6 +9,7 @@
  * 6. maksud - Kitab al-Maqsud (Sarf & I'lal)
  * 7. fathul - Fathul Mu'in (Fikih Syafi'i)
  * 8. avamil - Kitab al-'Awamil (Nahwu)
+ * 9. izhar  - Izhar al-Asrar (Nahwu)
  *
  * Zero emojis - 100% Bilingual
  */
@@ -135,6 +136,21 @@ export const booksMetadata = {
     authorTr: "İmâm Birgivî",
     authorId: "Imam Birgivi",
     themeColor: "#BE185D"
+  },
+  izhar: {
+    id: "izhar",
+    titleTr: "İzhâru'l-Esrâr",
+    titleId: "Izhar al-Asrar",
+    titleAr: "إظهار الأسرار",
+    categoryTr: "Nahiv",
+    categoryId: "Nahwu",
+    descTr: "İmâm Birgivî'nin Avâmil'den sonra okunan nahiv kitabı: âmil, ma'mûl ve i'râb bahisleri.",
+    descId: "Kitab nahwu Imam Birgivi yang dibaca setelah Al-'Awamil: bahasan amil, ma'mul, dan i'rab.",
+    totalChapters: 6,
+    totalQuestions: 162, // checked against the data in tests/data.test.js
+    authorTr: "İmâm Birgivî",
+    authorId: "Imam Birgivi",
+    themeColor: "#A16207"
   }
 };
 
@@ -176,7 +192,8 @@ const loaders = {
   menar: () => import('./menar.js').then((m) => [m.menarData]),
   akaid: () => import('./akaid.js').then((m) => [m.akaidData]),
   maksud: () => import('./maksud.js').then((m) => [m.maksudData]),
-  avamil: () => Promise.all([import('./avamil.js'), import('./avamilMufassal.js')]).then(([a, b]) => [a.avamilData, b.avamilMufassalData])
+  avamil: () => Promise.all([import('./avamil.js'), import('./avamilMufassal.js')]).then(([a, b]) => [a.avamilData, b.avamilMufassalData]),
+  izhar: () => import('./izhar.js').then((m) => [m.izharData])
 };
 const pending = {};
 

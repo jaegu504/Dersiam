@@ -34,7 +34,7 @@ def load(paths):
     return items
 
 
-def build(items, prefix, source, export_name, title):
+def build(items, prefix, source, export_name, title, book_key='avamil'):
     out = []
     for item in items:
         missing = [f for f in FIELDS if not str(item.get(f, '')).strip()]
@@ -50,7 +50,7 @@ def build(items, prefix, source, export_name, title):
         name_tr, name_id = CHAPTERS[item['chapterId']]
         out.append({
             'id': f'{prefix}-{n:03d}',
-            'bookKey': 'avamil',
+            'bookKey': book_key,
             'source': source,
             'chapterId': item['chapterId'],
             'chapterNameTr': name_tr,

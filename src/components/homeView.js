@@ -1,6 +1,6 @@
 /**
  * Home View (Landing Page) Component
- * 8 Kitab Selection with Neumorphic Cards & 100% Bilingual Support.
+ * 9 Kitab Selection with Neumorphic Cards & 100% Bilingual Support.
  *
  * Zero emojis - Pure SVG vector icons.
  */
@@ -12,7 +12,7 @@ import { getIconSvg } from './icons.js';
 import { loadLastSession } from '../state/storage.js';
 import { staggerIn } from '../services/motion.js';
 
-const BOOK_KEYS = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'fathul', 'avamil'];
+const BOOK_KEYS = ['quduri', 'talhis', 'kafiye', 'menar', 'akaid', 'maksud', 'fathul', 'avamil', 'izhar'];
 
 /** First letter of the book's distinctive word: "مختصر القدوري" gives "ق". */
 function bookGlyph(titleAr) {
