@@ -114,6 +114,9 @@ export function initApp(appRoot = document.getElementById('app'), appStore = sto
       return;
     }
 
+    // One URL for the whole app, so GoatCounter's own count only sees the first load; count each kitab and mode here
+    if (currentView !== 'home') window.goatcounter?.count?.({ path: `/${activeBook}/${currentView}`, title: `${activeBook} ${currentView}` });
+
     if (currentView === 'home') {
       currentViewUnmount = renderHomeView(viewMount, appStore);
     } else if (currentView === 'study') {
